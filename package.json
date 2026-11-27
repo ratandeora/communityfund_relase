@@ -1,0 +1,6 @@
+{
+  "name": "community-fund-manager-releases",
+  "private": true,
+  "type": "module",
+  "scripts": {"test": "node --test test/record-release.test.mjs"}
+}
