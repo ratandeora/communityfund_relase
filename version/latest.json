@@ -1,8 +1,8 @@
 {
-  "latestVersion": null,
-  "buildNumber": 0,
+  "latestVersion": "1.0.0",
+  "buildNumber": 1,
   "minimumSupportedVersion": "1.0.0",
   "forceUpdate": false,
-  "releaseNotes": "",
-  "storeUrl": ""
+  "releaseNotes": "Release the live backend, CSV import, reports filters and automatic builds (#1)",
+  "storeUrl": "https://github.com/ratandeora/communityfund_relase/releases/download/build-1/app-release.apk"
 }

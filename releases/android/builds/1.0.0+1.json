@@ -1,0 +1,10 @@
+{
+  "platform": "android",
+  "version": "1.0.0",
+  "buildNumber": 1,
+  "sourceCommit": "29947ac9e67f218961795eb79a6e13b0448520e4",
+  "releaseDate": "2026-12-03",
+  "releaseNotes": "Release the live backend, CSV import, reports filters and automatic builds (#1)",
+  "apkUrl": "https://github.com/ratandeora/communityfund_relase/releases/download/build-1/app-release.apk",
+  "previousBuild": null
+}
