@@ -32,6 +32,7 @@ jobs:
           java-version: 17
       - uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.47.9'
           channel: stable
           cache: true
 
@@ -47,7 +48,7 @@ jobs:
           for v in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD GOOGLE_SERVICES_JSON_BASE64 FIREBASE_OPTIONS_DART_BASE64; do
             if [ -z "${!v}" ]; then echo "Missing secret for $v" >&2; exit 1; fi
           done
-          echo "$KEYSTORE_BASE64" | base64 -d > android/upload-keystore.jks
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
           {
             echo "storeFile=upload-keystore.jks"
             echo "storePassword=$KEYSTORE_PASSWORD"
@@ -63,8 +64,8 @@ jobs:
 
       - name: Build APK and App Bundle (live Firebase backend)
         run: |
-          flutter build apk --release --dart-define=BACKEND=firebase
-          flutter build appbundle --release --dart-define=BACKEND=firebase
+          flutter build apk --release --dart-define=BACKEND=firebase --dart-define=API_URL=${{ vars.API_URL }}
+          flutter build appbundle --release --dart-define=BACKEND=firebase --dart-define=API_URL=${{ vars.API_URL }}
 
       - name: Checksums
         run: |
